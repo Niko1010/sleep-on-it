@@ -1,0 +1,10 @@
+{
+  "name": "sleep-on-it-theory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 时代睡大觉理论 / Test whether a task is worth postponing for better AI.",
+  "license": "MIT",
+  "bin": { "nap": "nap.js" },
+  "scripts": { "test": "node --test", "demo": "node nap.js demo" },
+  "engines": { "node": ">=18" }
+}

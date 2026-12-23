@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="我睡了一觉，AI 变强了。四舍五入，我也变强了。一个可以被你亲手推翻的开源理论。">
+<title>AI 时代睡大觉理论 · Sleep on It</title>
+<link rel="icon" href="assets/zzz.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/style.css">
+<script defer src="src/theory.js"></script>
+<script defer src="lab/meeting.js"></script>
+<script defer src="src/app.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a href="#home" class="logo"><img src="assets/zzz.svg" alt="">Sleep on It</a>
+  <nav aria-label="主菜单">
+    <button data-open="theory">理论原文</button>
+    <button data-open="bench">模型复测</button>
+    <button data-open="archive">实验记录<span id="count"></span></button>
+    <button data-open="source" class="dark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>开源项目</button>
+  </nav>
+</header>
+<main id="home">
+  <section class="wrap hero">
+    <div class="lead">
+      <h1>AI 时代<br><span>睡大觉理论<svg aria-hidden="true" viewBox="0 0 380 19" preserveAspectRatio="none"><path fill="#ff5929" d="M3 13C99 0 245-2 368 8Q383 10 375 14C230 9 156 10 13 18Q-2 19 3 13Z"/></svg></span></h1>
+      <p>我睡了一觉，AI 变强了。<br>四舍五入，我也变强了。</p>
+    </div>
+    <img class="hero-art" src="assets/nap.png" width="1900" height="828" alt="一个人戴着墨镜躺下睡大觉，小机器人在旁边敲键盘">
+  </section>
+  <section class="lab">
+  <div class="wrap">
+    <div class="bar">
+      <h2>这活，今晚要干吗？</h2>
+      <div id="presets" class="presets" role="group" aria-label="切换示例"></div>
+    </div>
+    <div class="grid">
+      <form id="calculator">
+        <div class="fields">
+          <label>现在做要多久<span class="entry"><input name="now" type="number" min="1" required><span>分钟</span></span></label>
+          <label>AI 做成时的人工耗时<span class="entry"><input name="success" type="number" min="0" required><span>分钟</span></span></label>
+          <label>试错白花的时间<span class="entry"><input name="retry" type="number" min="0" required><span>分钟</span></span></label>
+          <label>延迟代价折合<span class="entry"><input name="cost" type="number" min="0" required><span>分钟</span></span></label>
+        </div>
+        <label class="slider">下次再试，AI 能搞定的把握 <output id="percent" for="chance"></output>
+          <input id="chance" name="chance" type="range" min="0" max="100" step="1" aria-label="成功概率百分比">
+        </label>
+        <label class="toggle"><input type="checkbox" name="blocked">有人在等我，或失败后没时间补救</label>
+      </form>
+      <section class="receipt" aria-label="计算结果">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="topline"><span>今晚的建议</span><span id="mark" aria-hidden="true">Zzz</span></div>
+          <h3 id="verdict"></h3>
+          <p id="saving"></p>
+          <div class="divider"></div>
+          <p id="why"></p>
+        </div>
+        <button class="primary white" id="start">记下这次实验</button>
+      </section>
+    </div>
+    <div class="footnote"><span>示例数字仅供试算。时间包括检查和返工，等待本身不算人工。</span><button class="inline" data-open="method">怎么算的？</button></div>
+  </div>
+  </section>
+  <section class="wrap story">
+    <div>
+      <span class="eyebrow">SLEEP ON IT &nbsp; / &nbsp; 复测实验</span>
+      <h2>睡醒了，AI 真变强了吗？</h2>
+      <p>把同一段会议记录给两个模型。换了负责人、临时取消的任务，还有跨年的截止日期，看看它能不能一次答对。</p>
+      <button class="primary dark" data-open="bench">拿一道题试试</button>
+    </div>
+    <blockquote>“我睡觉的这段时间，<br>全世界都在替我调参。”<small>《睡大觉理论》</small></blockquote>
+  </section>
+</main>
+<footer class="wrap"><span>Sleep on It &nbsp;·&nbsp; v0.1.0 &nbsp;·&nbsp; MIT</span><span>省下来的时间，归你。</span></footer>
+
+<dialog id="theory" aria-labelledby="theoryTitle">
+  <h2 id="theoryTitle">AI 时代睡大觉理论</h2>
+  <div class="prose">
+    <p class="pull">不如睡大觉，等 AI 来养我。</p>
+    <p>AI 说它暂时还养不起我。我说，那先把今晚还给我。</p>
+    <p>晚上十一点，模型又把已经取消的任务写进了纪要。我准备写第十七版提示词。手刚放上键盘，忽然想起来，这批旧录音下个月才用。</p>
+    <p>假如明天的新模型一句话就能干完，今晚这套精巧的补丁能用几个小时？</p>
+    <h3>把难题留给明天，也要给明天留条退路。</h3>
+    <p>先用今天最好的办法做一小段，记下耗时和合格标准。给重试定个日子，再给老办法留足时间。到点还不行，就起床干活。</p>
+    <h3>别人等你，就先回话。</h3>
+    <p>整理一百份旧录音可以等。同事还缺其中一个数字才能交稿，先把那个数字发给他。别把自己的睡眠外包给别人的加班。</p>
+    <h3>省下来的时间，至少有一部分归自己。</h3>
+    <p>AI 把两小时的活压到二十分钟。要是你顺手接了另外五份，技术进步了，你依然没睡。</p>
+    <p class="pull">本项目接受反例。尤其欢迎那些睡醒后发现事情更糟了的人。</p>
+    <button class="primary dark" data-open="bench">去做一次复测</button>
+  </div>
+</dialog>
+<dialog id="method" aria-labelledby="methodTitle">
+  <h2 id="methodTitle">怎么算的？</h2>
+  <div class="prose">
+    <p>以现在能用的最快合格方案为起点，包括你已经在用的 AI。只比较同样质量、同样范围的结果。</p>
+    <p class="pull">预期净省 = 成功概率 × 成功省下的人工 − 失败概率 × 白花的人工 − 延迟代价</p>
+    <p id="equation"></p>
+    <p>成功耗时要包括准备、调试、核对和修改。失败则按“重试没成，再用老方法完整做一次”计。晚点做的代价包括重新熟悉材料、错过反馈等，折成等值分钟。别把睡了八小时算成八小时成本。</p>
+    <p>把握由你估计。没有依据时，先看最低需要多大把握。恰好打平时建议现在做。有人被卡住或补救时间不足时，直接优先保交付。</p>
+    <p>这是个思考工具。它无法预知模型更新时间，也无法保证任务能完成。</p>
+  </div>
+</dialog>
+<dialog id="record" aria-labelledby="recordTitle">
+  <h2 id="recordTitle">记下这次实验</h2>
+  <form class="stack" id="recordForm">
+    <label>想留到下次的活<input required maxlength="80" name="task" placeholder="给这件事起个名字"></label>
+    <label>怎么才算做完<textarea name="criterion" required maxlength="400" placeholder="把验收条件写死，别给未来的 AI 放水"></textarea></label>
+    <label>复测日期<input name="date" required type="date"></label>
+    <p id="recap"></p>
+    <p class="note">记录只存在当前浏览器，不会自动提醒。保存后可下载日历文件或导出记录。请勿填写敏感信息。</p>
+    <button class="primary dark">保存到实验记录</button>
+  </form>
+</dialog>
+<dialog id="archive" aria-labelledby="archiveTitle">
+  <h2 id="archiveTitle">实验记录</h2>
+  <div id="entries"></div>
+  <div class="actions"><button class="dark primary" id="export">导出 Markdown</button><button class="inline" id="again">再算一笔</button></div>
+  <p class="note" id="storageHint">仅在当前浏览器保存。清除浏览数据前请导出。</p>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <h2 id="reviewTitle">醒了，算算这笔账</h2>
+  <form class="stack" id="reviewForm">
+    <p id="reviewInfo"></p>
+    <label>用的模型或方法<input name="model" required maxlength="80" placeholder="名称、版本或人工处理"></label>
+    <label>最终实际人工（分钟）<input type="number" required min="0" max="1000000" name="minutes" placeholder="包括试错、验收和回退的全部时间"></label>
+    <label>实际延迟代价（折合分钟）<input required type="number" min="0" max="1000000" name="cost"></label>
+    <label class="toggle"><input type="checkbox" name="fallback">AI 没能达标，最后用了老办法</label>
+    <p class="note">只在任务达到原定验收标准后结算，结果与最初的估算比较。</p>
+    <button class="primary dark">完成复盘</button>
+  </form>
+</dialog>
+<dialog id="bench" aria-labelledby="benchTitle">
+  <h2 id="benchTitle">同一道题，再考一次</h2>
+  <div class="stack">
+    <p>复制题目给任一模型，把回答原样贴回来。换模型时开新会话，不附上次结果。这个页面只在本机判分。</p>
+    <label>会议纪要 · 虚构样本<textarea id="prompt" readonly rows="6"></textarea></label>
+    <button class="secondary" id="copy">复制完整题目</button>
+    <label>模型原始回答<textarea id="answer" rows="4" placeholder="粘贴 JSON 数组，保留原始格式"></textarea></label>
+    <div class="actions"><button class="primary dark" id="check">检查回答</button><button id="sample" class="inline">试一份错答</button><button id="clear" class="inline">清空</button></div>
+    <p id="score" role="status"></p>
+    <p class="note">严格核对格式、顺序、负责人和日期。单题只验证这一项能力，无法代表模型排名。</p>
+  </div>
+</dialog>
+<dialog id="source" aria-labelledby="sourceTitle">
+  <h2 id="sourceTitle">Sleep on It</h2>
+  <div class="prose">
+    <p class="pull">AI 时代睡大觉理论 · v0.1.0</p>
+    <p>一个随时欢迎被推翻的开源项目。你可以改计算方式、加复测题，或者提交一件“早知道就不等了”的事。</p>
+    <p>源码包里有理论全文、计算器、命令行工具、测试和投稿模板。解压后打开 index.html 就能离线运行。代码与图文采用 MIT 许可。</p>
+    <!-- SOURCE_DOWNLOAD -->
+    <button class="inline" data-open="archive">查看并导出我的实验</button>
+  </div>
+</dialog>
+</body>
+</html>

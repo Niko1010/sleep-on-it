@@ -1,0 +1,9 @@
+{
+  "task": "整理访谈录音",
+  "now": 120,
+  "success": 20,
+  "retry": 20,
+  "cost": 10,
+  "chance": 75,
+  "blocked": false
+}
