@@ -90,13 +90,23 @@ test('命令行区分通过、判题失败和参数错误', () => {
   assert.equal(cli(['decide','-'],'{}').status,2)
   assert.equal(cli(['review','lab/plan.json','9']).status,2)
 })
+test('睡觉榜状态合法，并与中文 README 一致', () => {
+  const board = require('../lab/board')
+  const readme = readFileSync(join(__dirname,'..','README.md'),'utf8')
+  for (const r of board) {
+    assert.ok(['睡醒了','还在睡','睡亏了','待复测'].includes(r.status))
+    assert.ok(readme.includes(`| ${r.task} | ${r.status} | ${r.slept} | ${r.model} |`), r.task)
+  }
+})
 test('离线页面只引用包内资源', () => {
   const html = readFileSync(join(__dirname,'..','index.html'),'utf8')
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1])
   assert.equal(new Set(ids).size, ids.length)
-  for (const [,src] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  // 普通外链可以有，图片、脚本和样式必须在包内。
+  const local = html.replace(/<a\b[^>]*href="https:[^>]*>/g, '')
+  for (const [,src] of local.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (src.startsWith('#')) assert.ok(ids.includes(src.slice(1)))
-    else assert.ok(readFileSync(join(__dirname,'..',src)).length > 0)
+    else assert.ok(readFileSync(join(__dirname,'..',src.split('?')[0])).length > 0)
   }
   for(const [,id] of html.matchAll(/data-open="([^"]+)"/g)) assert.ok(ids.includes(id))
 })

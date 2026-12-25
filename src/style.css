@@ -102,6 +102,16 @@ article .delete{color:#8b2a1a;margin-left:auto}
 .when small{font-size:.9375rem;font-weight:450;color:var(--mute)}
 .when [aria-pressed=true],.when [aria-pressed=true]:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
 .when [aria-pressed=true] small{color:#c9cfe2}
+.board{padding-top:64px}
+.board table{width:100%;border-collapse:collapse;margin:22px 0 14px}
+.board th,.board td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.board thead th{font-size:.875rem;font-weight:500;color:var(--mute);border-color:var(--ink)}
+.board tbody th{font-weight:700}
+.tag{display:inline-block;border-radius:30px;padding:2px 12px;font-size:.875rem;font-weight:600;background:var(--ice);color:var(--mute)}
+.tag[data-status=睡醒了]{background:var(--blue);color:#fff}
+.tag[data-status=还在睡]{background:var(--ink);color:#fff}
+.tag[data-status=睡亏了]{background:#ffe5dc;color:#a83514}
+.board .note a{font-size:inherit}
 .field{padding-top:64px}
 .field figure{margin:22px 0 0}
 .wrap.field blockquote{transform:none;padding:0;max-width:none;text-align:left;font-size:clamp(1.6rem,3.4vw,2.7rem);font-weight:850;line-height:1.35;letter-spacing:-.02em;color:var(--blue)}
@@ -133,6 +143,12 @@ article .delete{color:#8b2a1a;margin-left:auto}
  .lab{padding:32px 0}.bar{display:block;margin-bottom:22px}
  .presets{margin-top:17px;flex-wrap:wrap;gap:6px}
  .presets button{font-size:.875rem;padding:6px 10px}
+ .board thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .board table,.board tbody{display:block}
+ .board tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .board tbody th,.board td{display:block;border:0;padding:0}
+ .board td[data-label]{grid-column:1/-1;font-size:.9375rem}
+ .board td[data-label]::before{content:attr(data-label) "：";color:var(--mute)}
  .grid{display:flex;flex-direction:column;gap:23px}#calculator,#quick{width:100%}
  .fields{gap:16px 12px}.fields label{font-size:.9rem;line-height:1.45;display:flex;flex-direction:column;justify-content:space-between}
  .entry{padding:0 12px;height:48px;font-size:.875rem}.entry input[type=number]{font-size:1.25rem}

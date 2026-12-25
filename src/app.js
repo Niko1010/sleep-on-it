@@ -279,6 +279,14 @@
     })
     download('# 睡大觉实验记录\n\n' + doc.join('\n\n---\n\n') + '\n','text/markdown;charset=utf-8','sleep-on-it-' + datePlus(0) + '.md')
   }
+  for (const r of Board) {
+    const tr = node($('board'), 'tr', '')
+    node(tr, 'th', r.task).scope = 'row'
+    const cell = node(tr, 'td', '')
+    node(cell, 'span', r.status, 'tag').dataset.status = r.status
+    node(tr, 'td', r.slept).dataset.label = '睡了多久'
+    node(tr, 'td', r.model).dataset.label = '叫醒它的模型'
+  }
   $('prompt').value = Meeting.prompt
   $('copy').onclick = async () => {
     try {
