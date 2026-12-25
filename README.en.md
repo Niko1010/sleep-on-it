@@ -25,14 +25,15 @@ You could miss a deadline waiting for an update that never comes. Even if it arr
 
 To use it offline, choose **Code → Download ZIP**, unzip the folder, and open [index.html](index.html).
 
-Pick the first example (整理访谈录音). Drag the slider to **25%**, then nudge it up to **26%**. Watch the recommendation change.
+There’s one question to answer. **When is it due?**
 
-1. **Run the numbers**<br>
-   Enter your time estimates and set the odds of success. If someone’s waiting on you or you won’t have time to recover from a failed attempt, finish the job first.
-2. **Set a reminder**<br>
-   Click **记下这次实验** to record the task, what counts as done, and when you’ll try again. Leave enough time to finish the old way.
-3. **Give it one more shot**<br>
-   Try the same input against the same standard, then fall back on the old method if needed. Under **实验记录**, click **醒了，复盘** to log your time and the cost of waiting.
+| You pick | It says |
+| --- | --- |
+| Tomorrow (明天就要) | No sleep for you. Get to work. |
+| Within a month (一个月内) | Sleep for two weeks. If AI still can’t do it, do it yourself. |
+| No rush (不急) | Sleep for three months. When a new model comes out, get up and try once. |
+
+The date fills itself in. Click **记下这次实验** to save it and download a calendar entry. Two weeks and three months are rules of thumb, so don’t take them too seriously.
 
 Did waiting cost you more time than it saved? [Tell us what went wrong](https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md). A template will be waiting for you.
 
@@ -52,6 +53,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 </details>
 
 ## When sleeping on it costs you
+
+Want real numbers? Click **我想细算** to enter your own estimates.
 
 Say it’ll take you 120 minutes to sort through a batch of interview recordings. You check the deadline. There’s time to give AI another shot in a few days.
 

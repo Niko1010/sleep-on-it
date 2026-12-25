@@ -6,6 +6,12 @@ const Nap = (() => {
     { task: '调一个提示词', criterion: '用固定的 10 个输入回放，至少 9 条符合格式，不得漏掉关键字段。', now: 40, success: 15, retry: 30, cost: 10, chance: 30, blocked: false },
     { task: '明早交方案', criterion: '按约定交付，经同事复核所有数字和来源。', now: 90, success: 25, retry: 15, cost: 0, chance: 85, blocked: true }
   ]
+  // Rules of thumb, not predictions. Half a month leaves time to do it by hand.
+  const naps = {
+    soon: { label: '明天就要', hint: '有人在等也算', days: 0, title: '别睡了，干活', why: '来不及等新模型了。能交给现在的 AI 就交，剩下的自己来。' },
+    month: { label: '一个月内', hint: '还有点余地', days: 15, title: '先睡两周', why: '到时候让 AI 再试一次。还不行就自己干，剩下的时间来得及。' },
+    later: { label: '不急', hint: '做不做都行的那种', days: 90, title: '先睡三个月', why: '中间出了新模型，就起来试一次，不行接着睡。睡到这天还没等来，就自己干。' }
+  }
   function integer(value, key, max = 1000000, min = 0) {
     if (!Number.isSafeInteger(value) || value < min || value > max) {
       throw new RangeError(key + ' 应为 ' + min + ' 至 ' + max + ' 的整数')
@@ -38,6 +44,6 @@ const Nap = (() => {
     integer(cost, 'cost')
     return input.now - minutes - cost
   }
-  return { assess, review, examples }
+  return { assess, review, examples, naps }
 })()
 if (typeof module !== 'undefined' && module.exports) module.exports = Nap

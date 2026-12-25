@@ -1,5 +1,6 @@
 :root{--blue:#2544e7;--orange:#ff5424;--ink:#141414;--mute:#555a69;--line:#d4d9e9;--ice:#f2f5ff;--font:Inter,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body,h1,h2,h3,p,blockquote{margin:0}
 body{font:1rem/1.6 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
 body:has(dialog[open]){overflow:hidden}
@@ -94,6 +95,13 @@ article .delete{color:#8b2a1a;margin-left:auto}
 #score:empty{display:none}
 #score{color:var(--blue);font-weight:650}
 #score.error{color:#a83514}
+#quick{align-self:center}
+#ask{font-size:1.25rem;font-weight:700;margin-bottom:16px}
+.when{display:grid;gap:12px}
+.when button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:1.35rem;font-weight:800}
+.when small{font-size:.9375rem;font-weight:450;color:var(--mute)}
+.when [aria-pressed=true],.when [aria-pressed=true]:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.when [aria-pressed=true] small{color:#c9cfe2}
 .field{padding-top:64px}
 .field figure{margin:22px 0 0}
 .wrap.field blockquote{transform:none;padding:0;max-width:none;text-align:left;font-size:clamp(1.6rem,3.4vw,2.7rem);font-weight:850;line-height:1.35;letter-spacing:-.02em;color:var(--blue)}
@@ -125,7 +133,7 @@ article .delete{color:#8b2a1a;margin-left:auto}
  .lab{padding:32px 0}.bar{display:block;margin-bottom:22px}
  .presets{margin-top:17px;flex-wrap:wrap;gap:6px}
  .presets button{font-size:.875rem;padding:6px 10px}
- .grid{display:flex;flex-direction:column;gap:23px}#calculator{width:100%}
+ .grid{display:flex;flex-direction:column;gap:23px}#calculator,#quick{width:100%}
  .fields{gap:16px 12px}.fields label{font-size:.9rem;line-height:1.45;display:flex;flex-direction:column;justify-content:space-between}
  .entry{padding:0 12px;height:48px;font-size:.875rem}.entry input[type=number]{font-size:1.25rem}
  .slider,.toggle{font-size:.92rem}.receipt{border-radius:16px;gap:18px}

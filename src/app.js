@@ -5,7 +5,7 @@
   const c = calc.elements
   const storage = 'sleep-on-it.v1'
   const fmt = n => String(Math.round(n * 100) / 100)
-  let selected = 0, draft, editing, items = [], ephemeral = false
+  let quick = 'later', detail = false, selected = 0, draft, editing, items = [], ephemeral = false
   const keys = ['now', 'success', 'retry', 'cost', 'chance']
   const plans = Nap.examples
   function show(id) {
@@ -32,9 +32,21 @@
   function read() {
     return { ...Object.fromEntries(keys.map(k => [k, c[k].valueAsNumber])), blocked: c.blocked.checked }
   }
+  const day = iso => Number(iso.slice(5, 7)) + ' 月 ' + Number(iso.slice(8)) + ' 日'
   function calculate() {
-    const x = read()
     const card = document.querySelector('.receipt')
+    $('start').hidden = !detail && quick === 'soon'
+    if (!detail) {
+      const n = Nap.naps[quick]
+      card.dataset.mode = n.days ? 'sleep' : 'now'
+      $('mark').textContent = n.days ? 'Zzz' : '!'
+      $('verdict').textContent = n.title
+      $('saving').textContent = n.days ? '最多睡到 ' + day(datePlus(n.days)) : '今晚就做'
+      $('why').textContent = n.why
+      $('start').disabled = false
+      return
+    }
+    const x = read()
     c.chance.style.setProperty('--pct', x.chance + '%')
     $('percent').textContent = x.chance + '%'
     $('start').disabled = !calc.checkValidity()
@@ -71,10 +83,29 @@
     b.onclick = () => preset(i)
     $('presets').append(b)
   })
+  for (const [key, n] of Object.entries(Nap.naps)) {
+    const b = document.createElement('button')
+    b.dataset.key = key
+    node(b, 'span', n.label)
+    node(b, 'small', n.hint)
+    b.onclick = () => { quick = key; mode(false) }
+    $('when').append(b)
+  }
+  function mode(on) {
+    detail = on
+    $('quick').hidden = on
+    $('calculator').hidden = $('presets').hidden = $('how').hidden = !on
+    $('mode').textContent = on ? '算了，太麻烦' : '我想细算'
+    $('hint').textContent = on ? '示例数字仅供试算。时间包括检查和返工，等待本身不算人工。' : '两周和三个月是经验值，别当真。'
+    for (const b of $('when').children) b.setAttribute('aria-pressed', String(b.dataset.key === quick))
+    calculate()
+  }
+  $('mode').onclick = () => mode(!detail)
   for (const k of keys.slice(0, 4)) c[k].max = '1000000'
   calc.oninput = calculate
   calc.onsubmit = e => e.preventDefault()
   preset(0)
+  mode(false)
 
   function datePlus(days) {
     const d = new Date()
@@ -97,14 +128,27 @@
     const raw = JSON.parse(localStorage.getItem(storage) ?? '[]')
     if (!Array.isArray(raw)) throw Error()
     for (const r of raw) {
-      Nap.assess(r.plan)
+      if (r.quick ? !Nap.naps[r.quick] : !Nap.assess(r.plan)) throw Error()
       if (![r.id, r.task, r.criterion, r.date, r.created].every(v => typeof v === 'string')) throw Error()
-      if (r.review) Nap.review(r.plan, r.review.minutes, r.review.cost)
+      if (r.review && !r.quick) Nap.review(r.plan, r.review.minutes, r.review.cost)
     }
     items = raw
   } catch { ephemeral = true }
   count()
   $('start').onclick = () => {
+    const field = recordForm.elements
+    field.criterion.required = detail
+    $('criterionLabel').textContent = detail ? '怎么才算做完' : '怎么才算做完（可以不填）'
+    if (!detail) {
+      draft = null
+      recordForm.reset()
+      field.date.min = datePlus(0)
+      field.date.value = datePlus(Nap.naps[quick].days)
+      $('recap').textContent = '日期已经帮你填好了。保存后可以下载日历，到那天叫你起床。'
+      show('record')
+      field.task.focus()
+      return
+    }
     draft = read()
     const v = Nap.assess(draft)
     const f = recordForm.elements
@@ -124,19 +168,21 @@
   recordForm.onsubmit = e => {
     e.preventDefault()
     const f = recordForm.elements
-    if (!nonEmpty(f.task) || !nonEmpty(f.criterion)) return
+    if (!nonEmpty(f.task) || (draft && !nonEmpty(f.criterion))) return
     items.unshift({ id: id(), task: f.task.value.trim(), criterion: f.criterion.value.trim(),
-      created: datePlus(0), date: f.date.value, plan: draft })
+      created: datePlus(0), date: f.date.value, ...(draft ? { plan: draft } : { quick }) })
     persist()
   }
   function openReview(r) {
     editing = r
     reviewForm.reset()
-    $('reviewInfo').textContent = r.task + ' · ' + r.criterion
+    $('reviewInfo').textContent = [r.task, r.criterion].filter(Boolean).join(' · ')
+    for (const el of reviewForm.querySelectorAll('[data-full]')) el.hidden = !!r.quick
+    for (const k of ['minutes', 'cost']) reviewForm.elements[k].disabled = !!r.quick
     const f = reviewForm.elements
-    f.cost.value = r.review?.cost ?? r.plan.cost
+    if (!r.quick) f.cost.value = r.review?.cost ?? r.plan.cost
     if (r.review) {
-      f.minutes.value = r.review.minutes
+      if (!r.quick) f.minutes.value = r.review.minutes
       f.model.value = r.review.model
       f.fallback.checked = r.review.fallback
     }
@@ -146,13 +192,14 @@
     e.preventDefault()
     const f = reviewForm.elements
     if (!nonEmpty(f.model)) return
-    editing.review = { model: f.model.value.trim(), date: datePlus(0), minutes: f.minutes.valueAsNumber,
-      cost: f.cost.valueAsNumber, fallback: f.fallback.checked }
+    editing.review = { model: f.model.value.trim(), date: datePlus(0),
+      ...(editing.quick ? {} : { minutes: f.minutes.valueAsNumber, cost: f.cost.valueAsNumber }), fallback: f.fallback.checked }
     persist()
   }
   function result(r) {
     if (!r.review) return ''
     const v = r.review
+    if (r.quick) return v.fallback ? '睡亏了，没等来，最后用了老办法。' : '睡赢了，' + v.model + ' 搞定的。'
     const saved = Nap.review(r.plan, v.minutes, v.cost)
     return '与原估算相比，' + (saved === 0 ? '刚好打平' : (saved > 0 ? '省了 ' : '多花了 ') + Math.abs(saved) + ' 分钟') +
       '。' + v.model + (v.fallback ? '，最终回退到老办法。' : '。')
@@ -172,10 +219,10 @@
     if (!items.length) node(area,'p','这里还没有实验。先试算一件事，记下验收标准，等模型更新后再来。')
     for (const r of items) {
       const art = node(area, 'article', '')
-      const plan = Nap.assess(r.plan)
+      const plan = r.quick ? Nap.naps[r.quick] : Nap.assess(r.plan)
       node(art, 'h3', r.task)
-      node(art, 'p', r.criterion)
-      node(art, 'p', '原估 ' + r.plan.now + ' 分钟 · ' + plan.title + ' · ' + (r.review ? '复盘于 ' + r.review.date : '复测日 ' + r.date),'note')
+      if (r.criterion) node(art, 'p', r.criterion)
+      node(art, 'p', (r.quick ? '' : '原估 ' + r.plan.now + ' 分钟 · ') + plan.title + ' · ' + (r.review ? '复盘于 ' + r.review.date : '复测日 ' + r.date),'note')
       if (r.review) node(art,'p', result(r),'pull')
       const buttons = node(art, 'div', '', 'actions')
       node(buttons,'button',r.review ? '修改复盘' : '醒了，复盘').onclick = () => openReview(r)
@@ -194,8 +241,8 @@
   }
   $('again').onclick = () => {
     $('archive').close()
-    c.now.focus()
-    c.now.select()
+    if (detail) c.now.select()
+    else $('when').querySelector('[aria-pressed=true]').focus()
   }
   function download(text, type, name) {
     const a = document.createElement('a')
@@ -220,7 +267,11 @@
   }
   $('export').onclick = () => {
     const doc = items.map(r => {
-      const p = r.plan, v = Nap.assess(p), a = r.review
+      const a = r.review
+      if (r.quick) return ['## ' + md(r.task), '记录于 ' + r.created + '，最多睡到 ' + r.date,
+        ...(r.criterion ? ['验收标准：' + md(r.criterion)] : []), '建议：' + Nap.naps[r.quick].title,
+        a ? a.date + ' 复盘。' + md(result(r)) : '还在睡'].join('\n\n')
+      const p = r.plan, v = Nap.assess(p)
       return ['## ' + md(r.task), '记录于 ' + r.created + '，计划复测 ' + r.date, '验收标准：' + md(r.criterion),
         '原估 ' + p.now + ' 分钟，成功需 ' + p.success + '，重试失败额外花 ' + p.retry + '，延迟代价 ' + p.cost + '。成功把握 ' + p.chance + '%。',
         '交付约束：' + (p.blocked ? '有' : '无') + '。建议：' + v.title + (p.blocked ? '' : '，预期净省 ' + v.saved + ' 分钟。'),

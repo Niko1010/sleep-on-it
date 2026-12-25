@@ -34,10 +34,14 @@
   <div class="wrap">
     <div class="bar">
       <h2>这活，今晚要干吗？</h2>
-      <div id="presets" class="presets" role="group" aria-label="切换示例"></div>
+      <div id="presets" class="presets" role="group" aria-label="切换示例" hidden></div>
     </div>
     <div class="grid">
-      <form id="calculator">
+      <div id="quick">
+        <p id="ask">最晚什么时候要？</p>
+        <div id="when" class="when" role="group" aria-labelledby="ask"></div>
+      </div>
+      <form id="calculator" hidden>
         <div class="fields">
           <label>现在做要多久<span class="entry"><input name="now" type="number" min="1" required><span>分钟</span></span></label>
           <label>AI 做成时的人工耗时<span class="entry"><input name="success" type="number" min="0" required><span>分钟</span></span></label>
@@ -60,7 +64,7 @@
         <button class="primary white" id="start">记下这次实验</button>
       </section>
     </div>
-    <div class="footnote"><span>示例数字仅供试算。时间包括检查和返工，等待本身不算人工。</span><button class="inline" data-open="method">怎么算的？</button></div>
+    <div class="footnote"><span id="hint"></span><button class="inline" id="mode"></button><button class="inline" id="how" data-open="method" hidden>怎么算的？</button></div>
   </div>
   </section>
   <section class="wrap field" aria-labelledby="fieldTitle">
@@ -120,7 +124,7 @@
   <h2 id="recordTitle">记下这次实验</h2>
   <form class="stack" id="recordForm">
     <label>想留到下次的活<input required maxlength="80" name="task" placeholder="给这件事起个名字"></label>
-    <label>怎么才算做完<textarea name="criterion" required maxlength="400" placeholder="把验收条件写死，别给未来的 AI 放水"></textarea></label>
+    <label><span id="criterionLabel">怎么才算做完</span><textarea name="criterion" required maxlength="400" placeholder="把验收条件写死，别给未来的 AI 放水"></textarea></label>
     <label>复测日期<input name="date" required type="date"></label>
     <p id="recap"></p>
     <p class="note">记录只存在当前浏览器，不会自动提醒。保存后可下载日历文件或导出记录。请勿填写敏感信息。</p>
@@ -138,10 +142,10 @@
   <form class="stack" id="reviewForm">
     <p id="reviewInfo"></p>
     <label>用的模型或方法<input name="model" required maxlength="80" placeholder="名称、版本或人工处理"></label>
-    <label>最终实际人工（分钟）<input type="number" required min="0" max="1000000" name="minutes" placeholder="包括试错、验收和回退的全部时间"></label>
-    <label>实际延迟代价（折合分钟）<input required type="number" min="0" max="1000000" name="cost"></label>
+    <label data-full>最终实际人工（分钟）<input type="number" required min="0" max="1000000" name="minutes" placeholder="包括试错、验收和回退的全部时间"></label>
+    <label data-full>实际延迟代价（折合分钟）<input required type="number" min="0" max="1000000" name="cost"></label>
     <label class="toggle"><input type="checkbox" name="fallback">AI 没能达标，最后用了老办法</label>
-    <p class="note">只在任务达到原定验收标准后结算，结果与最初的估算比较。</p>
+    <p class="note" data-full>只在任务达到原定验收标准后结算，结果与最初的估算比较。</p>
     <button class="primary dark">完成复盘</button>
   </form>
 </dialog>
