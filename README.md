@@ -3,7 +3,7 @@
 <h1 align="center">AI 时代睡大觉理论 · Sleep on It</h1>
 
 <p align="center"><b>我睡了一觉，AI 变强了。四舍五入，我也变强了。</b></p>
-<p align="center"><a href="docs/theory.md">理论原文</a> · <a href="docs/experiment.md">复现实验</a> · <a href="CONTRIBUTING.md">提交反例</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="docs/theory.md">理论原文</a> · <a href="docs/experiment.md">复现实验</a> · <a href="https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md">提交反例</a> · <a href="README.en.md">English</a></p>
 
 > 我说，不如睡大觉，等 AI 来养我。<br>
 > AI 说，它暂时还养不起我。<br>
@@ -31,7 +31,7 @@
 3. **睡醒再试**<br>
    拿同一道题再试一次，没达标就用老办法做完。到“实验记录”里点“醒了，复盘”，填上实际耗时和延迟代价。
 
-要是睡亏了，欢迎[提交反例](CONTRIBUTING.md)，连[投稿模板](.github/ISSUE_TEMPLATE/experiment.md)都替你备好了。
+要是睡亏了，欢迎[提交反例](https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md)，点开就有模板，照着填就行。
 
 <details>
 <summary>数据存在哪？</summary>
@@ -67,6 +67,38 @@ python3 -m http.server 8000 --bind 127.0.0.1
 这就是刚才滑块上那一格的差别。25% 正好打平，26% 才开始省时间。至于那 75%，是你估的，AI 没答应下周就升级。
 
 想知道哪些事不该等？点网页上的“理论原文”就能读。
+
+## 睡大觉理论的民间实践
+
+以下均为朋友口述，匿名收录，没做对照实验。毕竟大家都在睡觉。
+
+### 躺平派：大部分问题，等着等着就没了
+
+> **“技术层面，睡大觉是真解决技术问题。”**
+>
+> “我遇到的大部分问题，都被新的模型解决了🥹”
+>
+> —— 一位睡醒的开源开发者
+
+### 等版本：22G 睡成了 3G
+
+向量数据库内存占用巨大，后来用 6.3 astra 解决了，**内存从 22G 降到 3G**。更早还有个 CPU 占用过高的问题，之前一直没找到原因，最后是 6.1 找出来的。
+
+> “都有可能是因为模型性能提升才各自解决的。”
+
+**判定：疑似睡赢。**
+
+### 翻个身：换个模型就好了
+
+写论文时，想让 GPT 根据整理好的数据谱图，写出能直接放进文章的句子，怎么调整都达不到想要的效果。后来换了 Gemini 3.0。
+
+> “写文章太丝滑了。”
+
+**判定：睡赢，但主要靠翻身。**
+
+### 睡亏的：虚位以待
+
+目前三战三胜，非常可疑。最想收到一个让理论失效的案例，比如你等了两个月，模型没更新，自己还忘了半个项目。[来推翻我们](https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md)，不用写真实姓名和公司。
 
 ## 给 AI 出一道题
 

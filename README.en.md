@@ -32,7 +32,7 @@ Pick the first example (整理访谈录音). Drag the slider to **25%**, then nu
 3. **Give it one more shot**<br>
    Try the same input against the same standard, then fall back on the old method if needed. Under **实验记录**, click **醒了，复盘** to log your time and the cost of waiting.
 
-Did waiting cost you more time than it saved? [Tell us what went wrong](CONTRIBUTING.md) using the [experiment template](.github/ISSUE_TEMPLATE/experiment.md).
+Did waiting cost you more time than it saved? [Tell us what went wrong](https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md). A template will be waiting for you.
 
 <details>
 <summary>Where does my data go?</summary>
@@ -66,6 +66,38 @@ Either way, you’ll need 10 minutes just to remember where you left off.
 At those odds, you save 60 minutes on average, but you lose time about one try in four. You break even at 25%. On the slider, 26% is the first setting where waiting pays off.
 
 That 75% is your guess. Nobody promised you a better model next week. If the retry flops, finish the job the old way.
+
+## Reports from the field
+
+These are stories from friends, shared anonymously and translated from Chinese. There was no control group. Everyone was asleep.
+
+### Wait long enough and most problems go away
+
+> **“Technically speaking, sleeping on it really does solve technical problems.”**
+>
+> “Most of the problems I ran into got solved by newer models 🥹”
+>
+> — A well-rested open-source developer
+
+### Slept from 22 GB down to 3 GB
+
+A vector database was eating a huge amount of memory. 6.3 astra fixed it, and **memory use dropped from 22 GB to 3 GB**. Before that, 6.1 tracked down the cause of high CPU use that nobody had been able to explain.
+
+> “Both might have been solved because the models got better.”
+
+**Verdict: probably a win for sleep.**
+
+### Rolled over and tried another model
+
+While writing a paper, a friend wanted GPT to turn processed spectra into sentences ready to use in the text. No amount of tweaking got there. Then came a switch to Gemini 3.0.
+
+> “It made writing so smooth.”
+
+**Verdict: a win, mostly for rolling over.**
+
+### Slept and lost: this spot is open
+
+That’s three wins and no losses, which is highly suspicious. We’d most like a story that breaks the theory. Maybe you waited two months, no update came, and you forgot half the project. [Prove us wrong](https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md). No real names or company names needed.
 
 ## Give AI a pop quiz
 

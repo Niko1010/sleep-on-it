@@ -94,6 +94,17 @@ article .delete{color:#8b2a1a;margin-left:auto}
 #score:empty{display:none}
 #score{color:var(--blue);font-weight:650}
 #score.error{color:#a83514}
+.field{padding-top:64px}
+.field figure{margin:22px 0 0}
+.wrap.field blockquote{transform:none;padding:0;max-width:none;text-align:left;font-size:clamp(1.6rem,3.4vw,2.7rem);font-weight:850;line-height:1.35;letter-spacing:-.02em;color:var(--blue)}
+.field figure p{margin-top:14px;font-size:1.13rem}
+.field figcaption{margin-top:10px;color:var(--mute);font-size:.9375rem}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+.cases>div{border-top:2px solid var(--ink);padding-top:16px}
+.cases h3{margin:0;font-size:1.2rem;font-weight:800}
+.cases p{margin:8px 0 10px}
+.cases b{color:var(--blue);font-size:.9375rem}
+@media(max-width:760px){.cases{grid-template-columns:1fr;gap:24px}}
 @media(max-width:950px){
  .wrap{width:91%}nav{gap:19px}.grid{gap:4%;grid-template-columns:1.4fr 1fr}
  .receipt{padding:24px}.fields{gap:16px 13px}.fields label{font-size:.94rem}.story{gap:5%}
