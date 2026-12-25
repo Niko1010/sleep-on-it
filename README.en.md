@@ -2,7 +2,7 @@
 
 **I slept. AI got better. Close enough to self-improvement.**
 
-[中文](README.md) · [License](LICENSE) · [Contribute](CONTRIBUTING.md)
+**[Try it online](https://niko1010.github.io/sleep-on-it/)** · [中文](README.md) · [License](LICENSE) · [Contribute](CONTRIBUTING.md)
 
 <p align="center"><img src="assets/nap.png" width="640" alt="A sleeping human next to a robot typing away"></p>
 
@@ -21,7 +21,9 @@ You could miss a deadline waiting for an update that never comes. Even if it arr
 
 ## Try it tonight
 
-On GitHub, choose **Code → Download ZIP**. Unzip the folder and open [index.html](index.html) in a modern browser. No installation, account, or API key needed. The interface and sample prompt are in Chinese.
+**[Open it in your browser](https://niko1010.github.io/sleep-on-it/)**. No installation, account, or API key needed. The interface and sample prompt are in Chinese.
+
+To use it offline, choose **Code → Download ZIP**, unzip the folder, and open [index.html](index.html).
 
 Pick the first example (整理访谈录音). Drag the slider to **25%**, then nudge it up to **26%**. Watch the recommendation change.
 

@@ -3,7 +3,7 @@
 <h1 align="center">AI 时代睡大觉理论 · Sleep on It</h1>
 
 <p align="center"><b>我睡了一觉，AI 变强了。四舍五入，我也变强了。</b></p>
-<p align="center"><a href="docs/theory.md">理论原文</a> · <a href="docs/experiment.md">复现实验</a> · <a href="https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md">提交反例</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://niko1010.github.io/sleep-on-it/"><b>在线试用</b></a> · <a href="docs/theory.md">理论原文</a> · <a href="docs/experiment.md">复现实验</a> · <a href="https://github.com/Niko1010/sleep-on-it/issues/new?template=experiment.md">提交反例</a> · <a href="README.en.md">English</a></p>
 
 > 我说，不如睡大觉，等 AI 来养我。<br>
 > AI 说，它暂时还养不起我。<br>
@@ -20,7 +20,9 @@
 
 ## 先拿今晚试试
 
-在 GitHub 上点 **Code → Download ZIP**，解压后双击 [index.html](index.html)。不用安装、注册，也不用 API 密钥。
+**[点这里直接玩](https://niko1010.github.io/sleep-on-it/)**，不用安装、注册，也不用 API 密钥。
+
+想离线用，就点 **Code → Download ZIP**，解压后双击 [index.html](index.html)。
 
 先选“整理访谈录音”，把滑块拖到 **25%**，再往右挪到 **26%**。看看“今晚的建议”变了没。
 
