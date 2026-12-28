@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="GitHub Stars: 118">
+<rect width="720" height="320" rx="10" fill="#0d1117"/>
+<g font-family="Inter,Helvetica Neue,Arial,sans-serif" font-size="12" fill="#9aa4b2">
+<text x="56" y="32" font-size="16" font-weight="700" fill="#f0f3f6">GitHub Stars</text>
+<path d="M56 280H656" stroke="#30363d"/><text x="46" y="284" text-anchor="end">0</text>
+<path d="M56 205.3H656" stroke="#30363d"/><text x="46" y="209.3" text-anchor="end">50</text>
+<path d="M56 130.7H656" stroke="#30363d"/><text x="46" y="134.7" text-anchor="end">100</text>
+<path d="M56 56H656" stroke="#30363d"/><text x="46" y="60" text-anchor="end">150</text>
+<text x="56" y="306" text-anchor="middle">12-22</text>
+<text x="156" y="306" text-anchor="middle">12-23</text>
+<text x="256" y="306" text-anchor="middle">12-24</text>
+<text x="356" y="306" text-anchor="middle">12-25</text>
+<text x="456" y="306" text-anchor="middle">12-26</text>
+<text x="556" y="306" text-anchor="middle">12-27</text>
+<text x="656" y="306" text-anchor="middle">12-28</text>
+<path d="M56 280L156 278.5L256 268.1L356 184.4L456 141.1L556 103.8L656 103.8L656 280L56 280Z" fill="#8fa2ff" opacity=".1"/>
+<path d="M56 280L156 278.5L256 268.1L356 184.4L456 141.1L556 103.8L656 103.8" fill="none" stroke="#8fa2ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="656" cy="103.8" r="4.5" fill="#8fa2ff"/>
+<text x="667" y="108.8" font-size="15" font-weight="700" fill="#f0f3f6">118</text>
+</g>
+</svg>
