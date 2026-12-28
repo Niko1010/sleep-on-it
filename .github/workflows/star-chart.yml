@@ -1,0 +1,29 @@
+name: Star chart
+# 每 6 小时重画一次 Star 折线图，存到单独的 star-chart 分支，不往 main 里提交。
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: star-chart
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/star-chart.js "$GITHUB_REPOSITORY" "$RUNNER_TEMP/chart"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish to star-chart branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --orphan star-chart
+          cp "$RUNNER_TEMP"/chart/*.svg .
+          git add stars-light.svg stars-dark.svg
+          git commit -m 'Update star chart'
+          git push --force origin star-chart

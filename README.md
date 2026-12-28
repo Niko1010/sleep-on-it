@@ -197,6 +197,15 @@ node --test
 
 要检查模型的原始回答，先建一个 `private` 目录，把回答存为 `private/answer.json`，再运行 `node nap.js check private/answer.json`。也可以用管道传入回答，把文件名换成 `-`。
 
+## Star 折线图
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Niko1010/sleep-on-it/star-chart/stars-dark.svg">
+    <img src="https://raw.githubusercontent.com/Niko1010/sleep-on-it/star-chart/stars-light.svg" width="640" alt="Star 数量随时间变化的折线图">
+  </picture>
+</p>
+
 [MIT 许可](LICENSE) · 代码、文字和配图都在项目里。封面由 AI 绘制。
 
 **本项目没有连续打卡。漏掉一天，我们倾向于认为你用对了。**
