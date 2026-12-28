@@ -209,6 +209,15 @@ The hand-written samples `lab/pass.json` and `lab/fail.json` test the grader. Gi
 
 To check a real answer, create a `private` folder, save the raw reply as `private/answer.json`, and run `node nap.js check private/answer.json`. To pipe in a reply, use `-` in place of the filename.
 
+## Star history
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Niko1010/sleep-on-it/star-chart/stars-dark.svg">
+    <img src="https://raw.githubusercontent.com/Niko1010/sleep-on-it/star-chart/stars-light.svg" width="640" alt="Line chart of GitHub stars over time">
+  </picture>
+</p>
+
 The MIT license covers the code, text, and artwork. AI drew the cover.
 
 **No streaks to keep up. Take the evening off.**
